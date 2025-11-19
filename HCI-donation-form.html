@@ -1,0 +1,1676 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <style>
+        :root {
+            --red: #c8102e;
+            --dark-red: #a30d24;
+            --yellow: #ffeb3b;
+            --muted: #f3f4f6;
+            --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Top red header like screenshot */
+        .site-header-crumbs {
+            background: linear-gradient(184.15deg, rgba(227, 34, 38, 0) -187.51%, #E32226 96.62%);
+            min-height: 150px;
+            color: #fff;
+            padding: 14px 0;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            font-size: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Poppins", Sans-serif;
+            z-index: 1;
+        }
+
+        /* HERO with background image and centered donation card */
+        .hero {
+            background-image: url('http://hci.raytechwave.com/wp-content/uploads/2025/10/bgImgForm1-scaled.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 48px 12px 80px;
+            position: relative;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+            pointer-events: none;
+        }
+
+        .center-wrap {
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 99999;
+        }
+
+        .center-wrap.blurred {
+            z-index: 2;
+        }
+
+        .donation-card {
+            display: flex;
+            width: 920px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            margin: 24px auto;
+            background: #fff;
+            min-height: 450px;
+        }
+
+        /* left white */
+        .card-left {
+            width: 52%;
+            padding: 32px;
+            background: #fff;
+            background: url(http://hci.raytechwave.com/wp-content/uploads/2025/10/3.jpg);
+            background-size: cover;
+        }
+
+        .card-left .kicker {
+            font-size: 12px;
+            color: var(--red);
+            font-weight: 700;
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(200, 10, 30, 1);
+            margin-bottom: 12px;
+        }
+
+        .card-left h2 {
+            margin: 4px 0 8px;
+            font-size: 30px;
+            color: #111;
+        }
+
+        .card-left p {
+            font-size: 14px;
+            color: #000000;
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .checkbox-row label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--red);
+        }
+
+        /* right red */
+        .card-right {
+            width: 48%;
+            padding: 28px;
+            background: var(--red);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .card-right h3 {
+            margin: 0 0 6px;
+            font-size: 20px;
+            color: #fff;
+        }
+
+        .amount-inline {
+            display: flex;
+            gap: 0px;
+            align-items: center;
+        }
+
+        .amount-inline select {
+            border-radius: 20px 0 0 20px;
+            border: none;
+            padding: 10px 12px;
+            background: #fff;
+            color: #000;
+            font-weight: 700;
+            width: 15%;
+        }
+
+        .amount-inline input[type="text"] {
+            flex: 1;
+            padding: 10px 14px;
+            border: none;
+            border-radius: 0 20px 20px 0;
+            font-size: 16px;
+            color: #000000;
+            font-weight: 600;
+        }
+
+        .preset-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .preset {
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.9);
+            background: transparent;
+            color: #fff;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all .15s;
+        }
+
+        .preset.active {
+            background: #fff;
+            color: var(--red);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .donation-select {
+            margin-top: 10px;
+            border-radius: 58px;
+            padding: 10px;
+            border: none;
+            font-size: 14px;
+            color: #000000;
+            font-weight: 600;
+        }
+
+        .preset.active:hover {
+            border: 1px solid #fff;
+        }
+
+        .donate-now {
+            margin-top: auto;
+            background: var(--yellow);
+            color: #000;
+            padding: 12px;
+            border-radius: 26px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+            border: 1px solid #c6102e;
+        }
+
+        .donate-now:hover {
+            border: 1px solid #fff;
+            background: #c8102e;
+        }
+
+        /* Drawer (screen 2) */
+        .drawer {
+            height: 100%;
+            position: fixed;
+            top: 0;
+            right: -500px;
+            width: 500px;
+            background: #fff;
+            box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15);
+            border-radius: 8px 0 0 8px;
+            /* padding: 18px;*/
+            z-index: 1200;
+            transition: right .32s cubic-bezier(.2, .9, .2, 1);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .drawer.open {
+            right: 0;
+        }
+
+        /* small gap from edge to look like screenshot */
+        .drawer .title {
+            color: var(--red);
+            font-weight: 500;
+            font-size: 40px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .drawer .close-btn {
+            position: absolute;
+            right: 8px;
+            top: 8px;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #666;
+            box-shadow: none;
+        }
+
+        .drawer .items {
+            margin-top: 6px;
+            overflow: auto;
+            flex: 1;
+            padding-right: 0px;
+            max-height: 45vh;
+            overflow-y: auto;
+        }
+
+        .drawer .small {
+            font-size: 12px;
+            color: #999;
+            margin-top: 4px;
+        }
+
+        .drawer .subtotal {
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            font-size: 20px;
+            color: #000;
+        }
+
+        .drawer .item p {
+            margin: 0 !important;
+            font-size: 14px !important;
+        }
+
+        .drawer .btn-check {
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 20px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .drawer .btn-check.checkout {
+            background: #27ae60;
+            color: #fff;
+        }
+
+        .summaryBtnWrap {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+        }
+
+        .drawer .btn-check.another {
+            background: var(--red);
+            color: #fff;
+        }
+
+        /* blur */
+        .blurred {
+            filter: blur(6px) saturate(.9);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* CHECKOUT SCREEN (screen 3) */
+        .checkout-wrap {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 12px;
+            display: none;
+            gap: 20px;
+        }
+
+        .checkout-grid {
+            display: grid;
+            grid-template-columns: 2fr 420px;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .checkout-card {
+            background: #fff;
+            padding: 22px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 13px;
+            color: #000000;
+            margin-bottom: 6px;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 90%;
+            padding: 10px 12px;
+            border-radius: 58px;
+            border: 1px solid #e6e6e6;
+            background: #fafafa;
+            font-size: 14px;
+        }
+
+        .field textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .checkout-right {
+            position: relative;
+            top: 0;
+        }
+
+        .summary-card {
+            padding: 14px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .summary-inner {
+            background: #fff;
+            color: #222;
+            border-radius: 6px;
+            padding: 12px;
+            margin-top: 12px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f2f2f2;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-top: 10px;
+            padding-top: 8px;
+            /*border-top: 1px solid #eee;*/
+        }
+
+        /*
+        .checkout-right {
+            position: fixed;
+            top: 270px;
+            right: 10%;
+            width: 25%;
+        }
+*/
+        .confirm-pay {
+            width: 100%;
+            margin-top: 12px;
+            padding: 10px;
+            border-radius: 24px;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+            background: var(--red);
+            color: #fff;
+        }
+
+        .drawer .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 12px 12px 12px 30px;
+            border-bottom: 1px solid #f2f2f2;
+            color: #333;
+            background: #F6F6F6;
+            margin-bottom: 10px;
+        }
+
+        .drawer .item .remove-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: #c8102e;
+            transition: fill 0.2s ease;
+        }
+
+        .drawer .item .remove-btn:hover svg {
+            fill: #a00;
+        }
+
+        .drawer .item .remove-btn {
+            background: none;
+            border: none;
+            color: #c8102e;
+            font-size: 16px;
+            margin-left: 8px;
+            cursor: pointer;
+            box-shadow: none;
+            padding: 0;
+        }
+
+        .basket-heading {
+            font-size: 20px;
+            text-align: center;
+            border: 2px solid #e63c3f;
+            border-radius: 60px;
+            width: 60%;
+            margin: 0 auto;
+            color: #e63c3f;
+            font-weight: 600;
+        }
+
+        .d-none {
+            display: none !important;
+        }
+
+        #currency {
+            user-select: none;
+            pointer-events: none;
+            appearance: none;
+            width: 10%;
+            padding: 0;
+            padding-left: 20px;
+        }
+
+        #amountField {
+            padding-left: 10px !important;
+        }
+
+        #coverFees {
+            margin-right: 10px;
+        }
+
+        #charityFees,
+        #sadqahCharityFees {
+            margin-left: -8px;
+        }
+
+        .donationTypeText {
+            background: #64F45A;
+            border-radius: 60px;
+            padding: 4px 10px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .priceWrap {
+            color: #E22B2F;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        #donationToggle {
+            display: flex;
+            width: 100%;
+            border-radius: 30px;
+            overflow: hidden;
+            border: 2px solid #b30000;
+            font-family: sans-serif;
+        }
+
+        #donationToggle label {
+            flex: 1;
+            text-align: center;
+            padding: 8px 0;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s, color 0.3s;
+            background: #fff;
+        }
+
+        #donationToggle input[type="radio"] {
+            display: none;
+        }
+
+        #single:checked~label[for="single"],
+        #monthly:checked~label[for="monthly"] {
+            background: #3eb753;
+            color: #ffffff;
+        }
+
+        .afterImgHeading {
+            color: #000;
+        }
+
+        .afterImgHeading:after {
+            content: "";
+            position: absolute;
+            top: 10%;
+            right: 16%;
+            width: 80px;
+            height: 10px;
+            background: url("http://hci.raytechwave.com/wp-content/uploads/2025/10/Vector.png") no-repeat center;
+            background-size: contain;
+        }
+
+        #checkoutClose {
+            display: flex;
+            align-items: center;
+            background: none;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            color: #e32226;
+            box-shadow: none;
+        }
+
+        .btn-check {
+            transition: all 0.5s ease;
+        }
+
+        .btn-check:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .exploreMoreBtn {
+            background: transparent !important;
+            border: 1px solid #E32226 !important;
+            color: #E32226 !important;
+        }
+
+        #basketBtn {
+            display: block !important;
+        }
+
+        .basketBtnPages {
+            display: none !important;
+        }
+
+        .give-extra {
+            font-family: inherit;
+            color: #004d2b;
+        }
+
+        .give-title {
+            font-weight: 600;
+            margin-bottom: 8px !important;
+            font-size: 20px;
+        }
+
+        .give-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            color: #004d2b;
+            font-size: 16px;
+            transition: color 0.2s ease;
+        }
+
+        .plus-icon {
+            display: inline-flex;
+            width: 20px;
+            height: 20px;
+            border: 1.5px solid currentColor;
+            border-radius: 50%;
+            font-weight: bold;
+            line-height: 1;
+            font-size: 14px;
+            transition: all 0.25s ease;
+            justify-content: center;
+        }
+
+        .fee-amount {
+            margin-left: 4px;
+            font-weight: 500;
+        }
+
+        .leftImagesForm {
+            display: none;
+        }
+
+        /*
+        #coverFees:checked+.plus-icon {
+            background-color: #004d2b;
+            color: #fff;
+            transform: rotate(90deg);
+        }
+*/
+
+        /* small responsive */
+        @media (max-width: 980px) {
+            .donation-card {
+                width: 92%;
+                flex-direction: column;
+            }
+
+            .card-left,
+            .card-right {
+                width: 100%;
+            }
+
+            .checkout-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .drawer.open {
+                right: 6px;
+                width: calc(100% - 24px);
+                top: 84px;
+                height: calc(100% - 100px);
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="site-header-crumbs">Donations</div>
+
+    <!-- HERO (Screen 1) -->
+    <section class="hero" id="screen1">
+        <div class="hero-overlay"></div>
+        <div class="center-wrap" id="mainContent">
+            <div class="donation-card" role="region" aria-label="donation card">
+                <div class="card-left">
+                    <div class="kicker">+ DONATIONS +</div>
+                    <h2>Choose Amount To Donate</h2>
+                    <p>How much would you like to donate? As a contributor to our cause we make sure your donation goes
+                        directly to supporting those in need.</p>
+                    <img src="https://hci.raytechwave.com/wp-content/uploads/2025/10/Sadaqa1-1024x477-1.webp"
+                        class="sadqaImg leftImagesForm" />
+                    <img src="https://hci.raytechwave.com/wp-content/uploads/2025/10/Zakat-UK-1024x477-1.webp"
+                        class="zakatImg leftImagesForm" />
+                    <img src="https://hci.raytechwave.com/wp-content/uploads/2025/10/Uk-Flood-768x358-1.webp"
+                        class="floodReliefImg leftImagesForm" />
+                    <img src="https://hci.raytechwave.com/wp-content/uploads/2025/10/Food-Aid-1024x477-1.webp"
+                        class="zeroHungerImg leftImagesForm" />
+                    <img src="https://hci.raytechwave.com/wp-content/uploads/2025/10/Water-1024x477-1.webp"
+                        class="cleanWaterImg leftImagesForm" />
+                    <img src="https://hci.raytechwave.com/wp-content/uploads/2025/10/WebP-1024x477-1.webp"
+                        class="gazaEmergencyImg leftImagesForm" />
+                    <img src="https://hci.raytechwave.com/wp-content/uploads/2025/10/Gaza-Orphans-1024x478-1.webp"
+                        class="gazaOrphansImg leftImagesForm" />
+                </div>
+
+                <div class="card-right">
+                    <div id="donationToggle">
+                        <input type="radio" id="single" name="donationType" checked="">
+                        <input type="radio" id="monthly" name="donationType">
+
+                        <label for="single">Single Donation</label>
+                        <label for="monthly">Monthly Donation</label>
+                    </div>
+
+                    <div class="amount-inline">
+                        <select id="currency">
+                            <option>£</option>
+                            <option>$</option>
+                            <option>€</option>
+                        </select>
+                        <input type="text" id="amountField" placeholder="100">
+                    </div>
+
+                    <select class="donation-select d-none" id="donationType">
+                        <option>Sadqah Fund</option>
+                        <option>Zakat Fund</option>
+                        <option>Support A Cause</option>
+                    </select>
+
+                    <select class="donation-select" id="causeSel">
+                        <option>General Fund</option>
+                        <option>Global Emergency Flood Relief</option>
+                        <option>Zero Hunger</option>
+                        <option>Clean Water</option>
+                        <option>Gaza Emergency</option>
+                        <option>Gaza Orphans</option>
+                    </select>
+
+                    <select class="donation-select" id="intentionSelect">
+                        <option selected>Select Your Intention</option>
+                        <option>Sadqah</option>
+                        <option>Zakat</option>
+                    </select>
+
+                    <div class="preset-row" id="generalDonOpt">
+                        <button class="preset" data-amount="100">£100</button>
+                        <button class="preset" data-amount="200">£200</button>
+                        <button class="preset" data-amount="300">£300</button>
+                        <button class="preset" data-amount="1000">£1000</button>
+                        <button class="preset" data-amount="2500">£2500</button>
+                        <button class="preset" data-amount="5000">£5000</button>
+                    </div>
+
+                    <div class="preset-row d-none" id="globalEmergency">
+                        <p style="font-size: 14px;line-height: 1.4;width: 100%;margin: 0;">
+                            As a contributor to Human Concern UK we make sure your donation goes directly to supporting
+                            our cause.
+                        </p>
+                        <p style="font-size: 14px;line-height: 2;width: 100%;">
+                            <b>£55</b> - Provide food aid and clean drinking water to a family<br>
+                            <b>£95</b> - Provide food aid and a hygiene kit for a family<br>
+                            <b>£135</b> - Provide an emergency shelter kit for a family<br>
+                            <b>£275</b> - Provide food aid and clean drinking water for 5 families<br>
+                        </p>
+                        <button class="preset" data-amount="55">£55</button>
+                        <button class="preset" data-amount="95">£95</button>
+                        <button class="preset" data-amount="135">£135</button>
+                        <button class="preset" data-amount="275">£275</button>
+                    </div>
+                    <div class="preset-row d-none" id="zeroHunger">
+                        <p style="font-size: 14px;line-height: 1.4;width: 100%;margin: 0;">
+                            As a contributor to Human Concern UK we make sure your donation goes directly to supporting
+                            our cause.
+                        </p>
+                        <p style="font-size: 14px;line-height: 2;width: 100%;">
+                            <b>£60:</b> Provide a food pack to a family for a month<br>
+                            <b>£120:</b> Provide a food pack to 2 families for a month<br>
+                            <b>£240:</b> Provide a food pack to 4 families for a month<br>
+                        </p>
+                        <button class="preset" data-amount="60">£60</button>
+                        <button class="preset" data-amount="125">£120</button>
+                        <button class="preset" data-amount="240">£240</button>
+                    </div>
+                    <div class="preset-row d-none" id="cleanWater">
+                        <p style="font-size: 14px;line-height: 1.4;width: 100%;margin: 0;">
+                            As a contributor to Human Concern UK we make sure your donation goes directly to supporting
+                            our cause.
+                        </p>
+                        <p style="font-size: 14px;line-height: 2;width: 100%;">
+                            <b>£50:</b> Provide clean water to a family<br>
+                            <b>£825:</b> Build a water well in Asia<br>
+                            <b>£1,650:</b> Build a water well in Africa<br>
+                        </p>
+                        <button class="preset" data-amount="50">£50</button>
+                        <button class="preset" data-amount="825">£825</button>
+                        <button class="preset" data-amount="1650">£1650</button>
+                    </div>
+                    <div class="preset-row d-none" id="gazaEmergency">
+                        <p style="font-size: 14px;line-height: 1.4;width: 100%;margin: 0;">
+                            As a contributor to Human Concern UK we make sure your donation goes directly to supporting
+                            our cause.
+                        </p>
+                        <p style="font-size: 14px;line-height: 2;width: 100%;">
+                            <b>£110:</b> Provide a family with a food pack<br>
+                            <b>£135:</b> Support the delivery of a new born baby<br>
+                            <b>£325:</b> Deliver a food pack to 3 families in need<br>
+                        </p>
+                        <button class="preset" data-amount="110">£110</button>
+                        <button class="preset" data-amount="135">£135</button>
+                        <button class="preset" data-amount="325">£325</button>
+                    </div>
+                    <div class="preset-row d-none" id="gazaOrphans">
+                        <p style="font-size: 14px;line-height: 1.4;width: 100%;margin: 0;">
+                            As a contributor to Human Concern UK we make sure your donation goes directly to supporting
+                            our cause.
+                        </p>
+                        <p style="font-size: 14px;line-height: 2;width: 100%;">
+                            <b>£50:</b> Sponsor a child for 1 month<br>
+                            <b>£300:</b> Sponsor a child for 6 months<br>
+                            <b>£600:</b> Sponsor a child for 1 year<br>
+                        </p>
+                        <button class="preset" data-amount="50">£50</button>
+                        <button class="preset" data-amount="300">£300</button>
+                        <button class="preset" data-amount="600">£600</button>
+                    </div>
+
+                    <button class="donate-now" id="donateNow">DONATE NOW</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Drawer (Screen 2) -->
+    <div class="drawer" id="drawer">
+        <div style="padding: 18px 0 0 0;">
+            <button class="close-btn" title="Close" id="drawerClose">x</button>
+            <div class="title">Donations <span class="afterImgHeading">Basket</span></div>
+            <div class="items" id="basketItems" aria-live="polite"></div>
+        </div>
+        <div style="margin-bottom: 20px;padding: 18px;">
+            <div class="checkbox-row">
+                <!-- <label style="gap: 0;"><input type="checkbox" id="coverFees"> I'd like to give £<span
+                        id="charityFees">5.00</span> extra to help cover
+                    fees.</label> -->
+
+                <div class="give-extra">
+                    <p class="give-title">Give a little extra</p>
+
+                    <label for="coverFees" class="give-option">
+                        <input type="checkbox" id="coverFees" hidden="">
+                        <span class="plus-icon">+</span>
+                        Administration Fee £<span id="charityFees">5</span>
+                    </label>
+
+                    <label for="generalSadqah" class="give-option" style="margin-top: 10px;">
+                        <input type="checkbox" id="generalSadqah" hidden="">
+                        <span class="plus-icon">+</span>
+                        General Sadqah £<span id="sadqahCharityFees">25</span>
+                    </label>
+                </div>
+            </div>
+            <div class="subtotal" id="drawerTotalWrap">
+                <div>Total</div>
+                <div id="drawerTotal">£0.00</div>
+            </div>
+            <div class="summaryBtnWrap">
+                <button class="btn-check checkout" id="drawerCheckout">Checkout</button>
+                <button class="btn-check another" id="drawerAnother">Make Another Donation</button>
+            </div>
+            <button class="btn-check another exploreMoreBtn"
+                onclick="window.location.href='https://hci.raytechwave.com/'">Explore More</button>
+        </div>
+    </div>
+
+    <!-- CHECKOUT SCREEN (Screen 3) -->
+    <section class="checkout-wrap" id="checkoutScreen" aria-hidden="true">
+        <div class="checkout-grid">
+            <!-- left: form -->
+            <div class="checkout-card" style="padding-bottom:18px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <h2 style="margin:0">Your Information</h2>
+                    <button id="checkoutClose">
+                        <svg class="backIconSvg" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="15 18 9 12 15 6"></polyline>
+                        </svg>
+                        <span>back</span>
+                    </button>
+                </div>
+
+                <!-- form rows similar to your screenshot -->
+                <div class="form-row">
+                    <div class="field"><label for="firstName">First Name</label><input id="firstName"
+                            placeholder="Your First Name"></div>
+                    <div class="field"><label for="lastName">Last Name</label><input id="lastName"
+                            placeholder="Your Last Name"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="field"><label for="email">Email</label><input id="email" type="email"
+                            placeholder="Your Email"></div>
+                    <div class="field"><label for="phone">Phone</label><input id="phone"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="field"><label for="address1">Address 1</label><input id="address1"
+                            placeholder="Street No 878 United Kingdom"></div>
+                    <div class="field"><label for="address2">Address 2</label><input id="address2"
+                            placeholder="Street No 878 United Kingdom"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="field"><label for="city">City</label><input id="city" placeholder="Michigan"></div>
+                    <div class="field"><label for="postcode">Postcode</label><input id="postcode" placeholder="423">
+                    </div>
+                </div>
+
+                <div style="margin-top:10px; margin-bottom:8px; font-weight:700; color:#333;">Zakat Fund</div>
+                <div style="color:#666; font-size:13px; margin-bottom:12px;">You can add a short note or instruction
+                    here about Zakat etc.</div>
+
+                <div class="field" style="margin-bottom:8px;">
+                    <label for="note">Donation Note (optional)</label>
+                    <textarea id="note"></textarea>
+                </div>
+
+                <!-- <div style="display:flex; gap:12px; margin-top:12px;">
+                    <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="coverFeesModal">
+                        Cover card fees</label>
+                    <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="monthlyModal">
+                        Make monthly</label>
+                </div> -->
+
+                <div>
+                    <h4>Zakat Fund</h4>
+                    <p><span style="color: #DC0E0E;font-weight: 600;">
+                            With Gift Aid, Add 25% more to your donation at no cost to you.</span><br> If you are a UK
+                        taxpayer and you select to
+                        'Gift Aid' your donation will make it worth more to us. Please tick the box below to confirm
+                        that you have read the Gift Aid Conditions below, and that you are eligible to 'Gift Aid' your
+                        donation and wish to do so.</p>
+
+                    <div style="display:flex; gap:12px; margin-top:12px;">
+                        <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox"
+                                id="giftCardCheck">Yes, Human Concern UK can claim Gift Aid on my donation</label>
+                    </div>
+
+                    <hr style="margin: 31px 0;">
+                    <p style="color: #A4A4A4;font-size: 14px;margin-top: 30px;">*GIFT AID CONDITIONS:<br><br>
+
+                        I confirm that I am a UK Income or Capital Gains Tax payer and want Human Concern UK to reclaim
+                        the tax as Gift Aid on this donation, any previous donations for the last 4 years and any future
+                        donations until I notify otherwise.
+
+                        <br><br>
+                        I understand that Gift Aid is reclaimed by the charity from the tax I pay for the current year
+                        and that if I pay less Income Tax and / or Capital Gains Tax than the amount of Gift Aid claimed
+                        on all my donations in that tax year it is my responsibility to pay any difference.
+                        <br><br>
+                        I understand that other taxes such as VAT and Council Tax do not qualify.
+                        <br><br>
+                        I understand that the reclaimed tax will be used towards the administration cost of the charity
+                        and that I must inform the charity if I want to cancel the declaration, change my name or
+                        address or no longer pay sufficient tax.
+                    </p>
+
+
+                    <div class="field"><label for="Phone No">Phone No</label><input id="donorPhoneNumber"
+                            placeholder="+0132131213123"></div>
+
+                    <div class="field" style="margin-top:15px;"><label for="Donor Contact Preferences">Donor Contact
+                            Preferences</label><select id="donorContactPreferences">
+                            <option>- select -</option>
+                            <option>Email </option>
+                            <option>SMS </option>
+                            <option>Email &amp; SMS </option>
+                            <option>None</option>
+                        </select>
+                    </div>
+                    <div class="field" style="margin-top:15px;">
+                        <label for="What Prompted You to Donate Today?">What
+                            Prompted You to Donate Today?
+                        </label>
+                        <select id="promptYouDonate">
+                            <option>- select -</option>
+                            <option>Event</option>
+                            <option>Google</option>
+                            <option>Facebook</option>
+                            <option>Instagram</option>
+                            <option>Tik Tok</option>
+                            <option>Twitter</option>
+                            <option>Youtube</option>
+                            <option>Email</option>
+                            <option>Post Mail</option>
+                            <option>Word of Mouth</option>
+                            <option>Mosque</option>
+                            <option>Regular Donor</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <button class="confirm-pay d-none" id="confirmDonate">DONATE NOW</button>
+            </div>
+
+            <!-- right: sticky summary -->
+            <aside class="checkout-right">
+                <div class="summary-card">
+                    <div class="basket-heading">Donation Summary</div>
+
+                    <div class="summary-inner" id="checkoutSummaryInner">
+                        <!-- injected items -->
+                        <div id="checkoutItems"></div>
+
+                        <div class="summary-total" style="margin-top:8px; display:none !important;">
+                            <div>Subtotal</div>
+                            <div id="subtotal">£0.00</div>
+                        </div>
+
+
+
+                        <div class="summary-total" style="margin-top:12px;">
+                            <div>Total</div>
+                            <div id="summaryTotal">£0.00</div>
+                        </div>
+
+                        <button class="confirm-pay" id="summaryDonateBtn" style="background:var(--red);">CHECKOUT &
+                            PAY</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+    <input type="hidden" name="source" id="source-field">
+    <input type="hidden" name="campaign" id="campaign-field">
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Parse query string
+            const params = new URLSearchParams(window.location.search);
+
+            // Capture values
+            const source = params.get("source") || "";
+            const campaign = params.get("campaign") || "";
+
+            // Put them into hidden fields
+            document.getElementById("source-field").value = source;
+            document.getElementById("campaign-field").value = campaign;
+
+            // Debug in console
+            console.log("📌 Source param:", source);
+            console.log("📌 Campaign param:", campaign);
+        });
+    </script>
+    <script>
+        // DOM refs
+        const presets = document.querySelectorAll('.preset');
+        const charityFees = document.getElementById('charityFees');
+        const amountField = document.getElementById('amountField');
+        const currency = document.getElementById('currency');
+        const donateNow = document.getElementById('donateNow');
+        const donationType = document.getElementById('donationType');
+        const drawer = document.getElementById('drawer');
+        const drawerClose = document.getElementById('drawerClose');
+        const basketItems = document.getElementById('basketItems');
+        const drawerTotal = document.getElementById('drawerTotal');
+        const drawerCheckout = document.getElementById('drawerCheckout');
+        const drawerAnother = document.getElementById('drawerAnother');
+        const mainContent = document.getElementById('mainContent');
+        const screen1 = document.getElementById('screen1');
+        const checkoutScreen = document.getElementById('checkoutScreen');
+        const checkoutItems = document.getElementById('checkoutItems');
+        const subtotalEl = document.getElementById('subtotal');
+        const summaryCover = document.getElementById('summaryCover');
+        const summaryTotal = document.getElementById('summaryTotal');
+        const coverFeesMain = document.getElementById('coverFees');
+        const monthlyMain = document.getElementById('monthly');
+        const coverFeesModal = document.getElementById('coverFeesModal');
+        const monthlyModal = document.getElementById('monthlyModal');
+        const checkoutClose = document.getElementById('checkoutClose');
+        const confirmDonate = document.getElementById('confirmDonate');
+        const summaryDonateBtn = document.getElementById('summaryDonateBtn');
+        const intentionSelect = document.getElementById('intentionSelect');
+        const singleRadio = document.getElementById('single');
+        const generalSadqah = document.getElementById("generalSadqah");
+
+        // form fields
+        const firstName = document.getElementById('firstName');
+        const lastName = document.getElementById('lastName');
+        const email = document.getElementById('email');
+        const causeSel = document.getElementById("causeSel");
+        const presetRow = document.getElementsByClassName("preset-row");
+
+        if (generalSadqah) {
+            generalSadqah.addEventListener("change", () => {
+                let existing = donations.find(d => d.type === "General Sadqah");
+
+                // If not exists, add it once
+                if (!existing && generalSadqah.checked) {
+                    donations.push({ type: "General Sadqah", amount: 25, permanent: true });
+                }
+
+                // If unchecked, do nothing — item stays
+                if (existing && !generalSadqah.checked) {
+                    existing.permanent = true; // ensure it never gets filtered out
+                    existing.amount = 25;
+                }
+
+                saveBasket();
+                populateCheckoutSummary();
+                renderDrawer();
+            });
+        }
+
+        presets.forEach(btn => {
+            btn.dataset.originalAmount = btn.dataset.amount;
+        });
+
+        function updatePresetValues(isMonthly) {
+            presets.forEach(btn => {
+                const original = parseFloat(btn.dataset.originalAmount);
+                if (isNaN(original)) return; // safety check
+
+                // Divide by 10 for monthly, or restore original
+                const newAmount = isMonthly ? Math.round(original / 10) : original;
+
+                // Update data-amount and button text
+                btn.dataset.amount = newAmount;
+                btn.textContent = `£${newAmount}`;
+            });
+            const charityFeesEl = document.getElementById('charityFees');
+            if (charityFeesEl) {
+                charityFeesEl.textContent = '5.00'; // Always fixed £5
+            }
+        }
+
+        // Event listeners for both radios
+        monthlyMain.addEventListener('change', () => {
+            if (monthlyMain.checked) updatePresetValues(true);
+        });
+
+        // When "Single" is selected
+        singleRadio.addEventListener('change', () => {
+            if (singleRadio.checked) updatePresetValues(false);
+        });
+
+        coverFeesMain.addEventListener("change", () => {
+            // Check if "Cover Fees" already exists
+            let existing = donations.find(d => d.type === "Cover Fees");
+
+            // If not exists and checkbox is checked → add it
+            if (!existing && coverFeesMain.checked) {
+                donations.push({ type: "Cover Fees", amount: 5, permanent: true });
+            }
+
+            // If unchecked → mark as permanent and make sure it stays
+            if (existing && !coverFeesMain.checked) {
+                existing.permanent = true; // custom flag so it's not filtered later
+                existing.amount = 5;       // ensure correct amount
+            }
+
+            saveBasket();
+            populateCheckoutSummary();
+            renderDrawer();
+        });
+
+
+        donationType.addEventListener("change", function () {
+            if (this.value === "Support A Cause") {
+                causeSel.classList.remove("d-none");
+                intentionSelect.classList.remove("d-none");
+            } else {
+                //intentionSelect.classList.add("d-none");
+                intentionSelect.value = "";
+                causeSel.classList.add("d-none");
+                const presetRows = document.getElementsByClassName("preset-row");
+                for (let i = 0; i < presetRows.length; i++) {
+                    presetRows[i].classList.add("d-none");
+                }
+                const generalOpt = document.getElementById("generalDonOpt");
+                generalOpt.classList.remove("d-none");
+                if (generalOpt) {
+                    generalOpt.classList.remove("d-none");
+                }
+            }
+        });
+
+
+        if (causeSel) {
+            causeSel.addEventListener("change", function () {
+                // 1) hide all panels first
+                for (let i = 0; i < presetRow.length; i++) {
+                    presetRow[i].classList.add("d-none");
+                }
+
+                // 2) show the selected panel (only if it exists)
+                if (this.value === "Global Emergency Flood Relief") {
+                    const el = document.getElementById("globalEmergency");
+                    if (el) el.classList.remove("d-none");
+                }
+                else if (this.value === "Zero Hunger") {
+                    const el = document.getElementById("zeroHunger");
+                    if (el) el.classList.remove("d-none");
+                }
+                else if (this.value === "Clean Water") {
+                    const el = document.getElementById("cleanWater");
+                    if (el) el.classList.remove("d-none");
+                }
+                else if (this.value === "Gaza Emergency") {
+                    const el = document.getElementById("gazaEmergency");
+                    if (el) el.classList.remove("d-none");
+                }
+                else if (this.value === "Gaza Orphans") {
+                    const el = document.getElementById("gazaOrphans");
+                    if (el) el.classList.remove("d-none");
+                }
+                else if (this.value === "General Fund") {
+                    const el = document.getElementById("generalDonOpt");
+                    if (el) el.classList.remove("d-none");
+                }
+            });
+        } else {
+            console.warn("No element with id 'causeSel' found in the DOM.");
+        }
+        // Donations array
+        let donations = [];
+
+        // Save basket to localStorage
+        function saveBasket() {
+            try {
+                localStorage.setItem("donations", JSON.stringify(donations));
+            } catch (e) {
+                console.warn('Could not save basket to localStorage', e);
+            }
+        }
+
+        // Load basket from localStorage
+        function loadBasket() {
+            try {
+                const saved = localStorage.getItem("donations");
+                if (saved) {
+                    donations = JSON.parse(saved);
+                    // normalize types (amount -> Number, monthly -> boolean)
+                    donations = donations.map(d => ({
+                        ...d,
+                        amount: Number(d.amount) || 0,
+                        monthly: !!d.monthly
+                    }));
+                    renderDrawer(); // rebuild basket UI
+                    populateCheckoutSummary(); // update checkout summary
+                }
+            } catch (e) {
+                console.warn('Could not load basket from localStorage', e);
+            }
+        }
+
+        // ------------------ Your Existing Basket Functions ------------------ //
+
+        // Example: add donation (used by donate button)
+        function addDonation(label, value, isMonthly = false, intention = null) {
+            console.log("🔹 Raw value before parsing:", value, typeof value);
+
+            // Clean up the value in case it contains symbols or text
+            const cleanedValue = value
+                .toString()
+                .replace(/[^\d.-]/g, '') // remove everything except digits, dot, and minus
+                .trim();
+
+            const amount = parseFloat(cleanedValue);
+            console.log("🔹 Parsed amount:", amount);
+
+            if (isNaN(amount)) {
+                alert("Amount could not be parsed correctly!");
+                return;
+            }
+
+            const newDonation = {
+                type: label,
+                amount: amount,
+                monthly: isMonthly
+            };
+
+            if (intention && intention !== "Select your intention" && intention !== "") {
+                newDonation.intention = intention;
+                console.log("Intention saved in donation:", intention);
+            }
+
+            donations.push(newDonation);
+
+            saveBasket();
+            renderDrawer();
+            openDrawer();
+        }
+
+
+        // Example: remove donation
+        function removeDonation(index) {
+            donations.splice(index, 1);
+            saveBasket(); // persist
+            renderDrawer();
+            populateCheckoutSummary();
+        }
+
+        // helper format
+        const fmt = v => currency.value + Number(v).toFixed(2);
+
+        // preset click behavior
+        presets.forEach(btn => {
+            btn.addEventListener('click', () => {
+                presets.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const amount = btn.dataset.amount;
+                if (amount === 'custom') { amountField.value = ''; amountField.focus(); charityFees.textContent = '5.00'; return; }
+                amountField.value = amount;
+                //const fee = (parseFloat(amount) * 0.05).toFixed(2);
+                //if (charityFees) charityFees.textContent = fee;
+                charityFees.textContent = '5.00';
+            });
+        });
+        /*
+                amountField.addEventListener('input', () => {
+                    const val = parseFloat(amountField.value);
+                    if (!isNaN(val) && val > 0) {
+                        const fee = (val * 0.05).toFixed(2);
+                        if (charityFees) charityFees.textContent = fee;
+                    } else {
+                        if (charityFees) charityFees.textContent = '0.00';
+                    }
+                });*/
+
+        amountField.addEventListener('input', () => {
+            charityFees.textContent = '5.00';
+        });
+
+        // add donation -> open drawer & blur background (leaving drawer visible)
+        donateNow.addEventListener('click', () => {
+            const raw = amountField.value.toString().replace(currency.value, '').trim();
+            if (!raw || isNaN(raw)) {
+                alert('Please enter a valid amount');
+                return;
+            }
+
+            const value = parseFloat(raw);
+            const isMonthly = (monthlyMain && monthlyMain.checked);
+
+            // ✅ Determine donation label automatically
+            let label = "Where Most Needed";
+            if (causeSel && causeSel.value && causeSel.value !== "Select a Cause") {
+                label = causeSel.value.trim();
+            }
+
+            // ✅ Get intention if applicable
+            const intentionSelect = document.getElementById('intentionSelect');
+            const intention =
+                intentionSelect &&
+                    intentionSelect.value &&
+                    intentionSelect.value !== "Select your intention"
+                    ? intentionSelect.value
+                    : null;
+
+            console.log("Final Donation Data:", { label, value, isMonthly, intention });
+
+            // ✅ Add the donation
+            addDonation(label, value, isMonthly, intention);
+        });
+
+
+        function renderDrawer() {
+            if (!basketItems) return;
+
+            basketItems.innerHTML = '';
+            let oneTimeTotal = 0;
+            let monthlyTotal = 0;
+
+            donations.forEach((d, i) => {
+                // If cover fees is marked inactive, skip showing it in the drawer
+                if ((d.type === "Cover Fees" || d.type === "General Sadqah") && d.active === false && !d.permanent) return;
+
+                if (d.monthly) {
+                    monthlyTotal += d.amount;
+                } else {
+                    oneTimeTotal += d.amount;
+                }
+
+
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.innerHTML = `
+            <div>
+                <div style="font-weight: 500;color:#222;font-size: 20px;">${d.type}</div>
+                <p>${d.intention ? 'Where Most Needed - ' + d.intention : 'Where Most Needed'}</p>
+                <span class="donationTypeText">${d.monthly ? 'Monthly Donation' : 'Single Donation'}</span>
+            </div>
+            <div style="display:flex;align-items: flex-end;gap:6px;flex-direction: column;">
+                <div class="priceWrap">${fmt(d.amount)}${d.monthly ? '/month' : ''}</div>
+                <button class="remove-btn" title="Remove donation">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="35" height="39" viewBox="0 0 35 39" fill="none">
+                        <path d="M1.97527 4.99287H9.10641V3.80434C9.10641 1.83817 10.7058 0.23877 12.672 0.23877H22.1802C24.1464 0.23877 25.7458 1.83817 25.7458 3.80434V4.99287H32.8769C33.5333 4.99287 34.0654 5.52446 34.0654 6.18139C34.0654 6.83833 33.5333 7.36992 32.8769 7.36992H24.5572H10.2949H1.97527C1.31833 7.36992 0.786739 6.83833 0.786739 6.18139C0.786739 5.52446 1.31833 4.99287 1.97527 4.99287Z" fill="#B1B1B1"/>
+                        <path d="M3.16382 9.74707C3.16382 9.74707 31.6556 9.74707 31.6884 9.74707C32.3333 9.74707 32.9064 10.3054 32.8758 10.989L31.7998 34.8837C31.7052 36.7837 30.1407 38.2717 28.2389 38.2717H6.61333C4.71099 38.2717 3.14642 36.7837 3.0524 34.8779C3.0524 34.8779 1.97933 11.0526 1.97647 10.9891C1.94622 10.3177 2.49312 9.74707 3.16382 9.74707ZM23.6334 31.1393C23.6508 31.1405 23.6682 31.1405 23.6856 31.1405C24.3182 31.1405 24.8445 30.6414 24.8718 30.0031L25.4324 16.9293C25.4608 16.2735 24.9519 15.7187 24.2961 15.6909C23.6409 15.6618 23.0855 16.1714 23.0577 16.8271L22.4971 29.9009C22.4686 30.5567 22.9776 31.1115 23.6334 31.1393ZM16.2376 29.952C16.2376 30.6089 16.7698 31.1405 17.4261 31.1405C18.0825 31.1405 18.6146 30.6089 18.6146 29.952V16.8782C18.6146 16.2213 18.0825 15.6897 17.4261 15.6897C16.7698 15.6897 16.2376 16.2213 16.2376 16.8782V29.952ZM9.98159 30.0031C10.0094 30.6414 10.5352 31.1405 11.1678 31.1405C11.1852 31.1405 11.2026 31.1405 11.22 31.1393C11.8758 31.1115 12.3842 30.5567 12.3563 29.9009L11.7945 16.8271C11.7655 16.1714 11.2026 15.6642 10.5561 15.6909C9.90033 15.7187 9.39196 16.2735 9.41982 16.9293L9.98159 30.0031Z" fill="#B1B1B1"/>
+                    </svg>
+                </button>
+            </div>
+        `;
+
+                // Remove button
+                const removeBtn = div.querySelector('.remove-btn');
+                removeBtn.addEventListener('click', () => {
+                    // Allow manual deletion of ANY donation (including cover fees)
+                    donations.splice(i, 1);
+                    saveBasket();
+                    renderDrawer();
+                    populateCheckoutSummary();
+                });
+
+                basketItems.appendChild(div);
+            });
+
+            // Drawer totals
+            let totalText = '';
+            if (oneTimeTotal > 0) totalText += fmt(oneTimeTotal);
+            if (monthlyTotal > 0) {
+                totalText += (totalText ? ' + ' : '') + fmt(monthlyTotal) + '/month';
+            }
+
+            if (drawerTotal) drawerTotal.textContent = totalText || fmt(0);
+        }
+
+
+        function openDrawer() {
+            if (drawer) drawer.classList.add('open');
+            if (mainContent) mainContent.classList.add('blurred');
+        }
+        function closeDrawer() {
+            if (drawer) drawer.classList.remove('open');
+            if (mainContent) mainContent.classList.remove('blurred');
+        }
+        drawerClose.addEventListener('click', closeDrawer);
+
+        // make another donation: remove blur so user can interact with form, keep drawer open
+        drawerAnother.addEventListener('click', () => {
+            if (mainContent) mainContent.classList.remove('blurred');
+            // focus amount
+            if (amountField) amountField.focus();
+
+            // uncheck possible checkboxes (support both variable names if present)
+            if (typeof coverFeesMain !== 'undefined' && coverFeesMain) coverFeesMain.checked = false;
+            if (typeof coverFees !== 'undefined' && coverFees) coverFees.checked = false;
+            if (typeof monthlyMain !== 'undefined' && monthlyMain) monthlyMain.checked = false;
+            if (typeof monthly !== 'undefined' && monthly) monthly.checked = false;
+/*
+            const donationTypeEl = document.getElementById("donationType");
+            if (donationTypeEl) {
+                donationTypeEl.value = "Sadqah Fund";
+                donationTypeEl.classList.remove('d-none');
+                donationTypeEl.dispatchEvent(new Event("change"));
+            }*/
+            const intentionSelect = document.getElementById('intentionSelect');
+            if (intentionSelect) {
+                intentionSelect.value = "Select Your Intention";
+                intentionSelect.dispatchEvent(new Event("change"));
+            }
+            presets.forEach(b => b.classList.remove('active'));
+            amountField.value = "";
+
+            // remove any Cover Fees donation if present
+            //donations = donations.filter(d => d.type !== "Cover Fees");
+            saveBasket();
+
+            closeDrawer();
+        });
+
+        // checkout button from drawer => go to full checkout screen (screen3)
+        drawerCheckout.addEventListener('click', () => {
+            if (donations.length === 0) { alert('Your basket is empty.'); return; }
+            closeDrawer();
+            if (mainContent) mainContent.classList.remove('blurred');
+            if (screen1 && checkoutScreen) {
+                screen1.style.display = 'none';
+                checkoutScreen.style.display = 'block';
+            }
+            populateCheckoutSummary();
+        });
+
+        // populate checkout summary
+        function populateCheckoutSummary() {
+            if (!checkoutItems) return;
+
+            checkoutItems.innerHTML = '';
+            let oneTimeTotal = 0;
+            let monthlyTotal = 0;
+
+            donations.forEach(d => {
+                // Skip inactive cover fees (but don't delete them here!)
+                if (d.type === "Cover Fees" && d.active === false) return;
+
+                if (d.monthly) {
+                    monthlyTotal += d.amount;
+                } else {
+                    oneTimeTotal += d.amount;
+                }
+
+                const row = document.createElement('div');
+                row.className = 'summary-row';
+                row.innerHTML = `
+            <div>${d.type}</div>
+            <div style="font-weight:700">${fmt(d.amount)}${d.monthly ? ' /monthly' : ''}</div>
+        `;
+                checkoutItems.appendChild(row);
+            });
+
+            // Sync modal checkboxes with main checkboxes
+            if (coverFeesModal && coverFeesMain) coverFeesModal.checked = coverFeesMain.checked;
+            if (monthlyModal && monthlyMain) monthlyModal.checked = monthlyMain.checked;
+
+            // Update summary cover display (find it directly from donations array)
+            const coverDonation = donations.find(d => d.type === "Cover Fees");
+            if (summaryCover) summaryCover.textContent = coverDonation && coverDonation.active !== false
+                ? fmt(coverDonation.amount)
+                : fmt(0);
+
+            // Update totals
+            let totalText = '';
+            if (oneTimeTotal > 0) totalText += fmt(oneTimeTotal);
+            if (monthlyTotal > 0) {
+                totalText += (totalText ? ' + ' : '') + fmt(monthlyTotal) + '/monthly';
+            }
+
+            if (summaryTotal) summaryTotal.textContent = totalText || fmt(0);
+        }
+
+
+        checkoutClose.addEventListener('click', () => {
+            if (checkoutScreen && screen1) {
+                checkoutScreen.style.display = 'none';
+                screen1.style.display = 'block';
+            }
+        });
+
+        if (coverFeesModal) {
+            coverFeesModal.addEventListener('change', () => {
+                const dynamicCover = charityFees ? (parseFloat(charityFees.textContent) || 0) : 0;
+                const existing = donations.find(d => d.type === "Cover Fees");
+
+                if (coverFeesModal.checked) {
+                    if (!existing) {
+                        // Add new cover fee
+                        donations.push({ type: "Cover Fees", amount: 5, active: true });
+                    } else {
+                        // Update existing cover fee
+                        existing.amount = 5;
+                        existing.active = true;
+                    }
+                } else {
+                    if (existing) {
+                        // Just mark inactive, don’t remove it
+                        existing.active = false;
+                    }
+                }
+
+                saveBasket();
+                populateCheckoutSummary();
+            });
+        }
+
+        if (monthlyModal) monthlyModal.addEventListener('change', () => { /* just a flag, no visual change here */ });
+
+        if (coverFeesMain) coverFeesMain.addEventListener('change', () => {
+            const dynamicCover = charityFees ? (parseFloat(charityFees.textContent) || 0) : 0;
+            const exists = donations.some(d => d.type === "Cover Fees");
+
+            if (coverFeesMain.checked && !exists) {
+                donations.push({ type: "Cover Fees", amount: dynamicCover, active: true });
+            } else if (exists) {
+                donations = donations.map(d =>
+                    d.type === "Cover Fees"
+                        ? { ...d, amount: dynamicCover, active: coverFeesMain.checked }
+                        : d
+                );
+            }
+
+            saveBasket();
+            renderDrawer();
+            populateCheckoutSummary();
+        });
+
+        if (monthlyMain) monthlyMain.addEventListener('change', () => { });
+
+        confirmDonate.addEventListener('click', () => {
+            if (!firstName.value || !email.value) { alert('Please enter your name and email'); return; }
+            let subtotalVal = donations.reduce((s, d) => s + d.amount, 0);
+            const coverVal = ((coverFeesMain && coverFeesMain.checked) || (coverFeesModal && coverFeesModal.checked)) ? (charityFees ? parseFloat(charityFees.textContent) || 0 : 0) : 0;
+            const total = subtotalVal + coverVal;
+            alert(`Thank you ${firstName.value}! Donation total ${fmt(total)} (demo).`);
+            donations = [];
+            saveBasket();
+            renderDrawer();
+            if (checkoutScreen) checkoutScreen.style.display = 'none';
+            if (screen1) screen1.style.display = 'block';
+        });
+
+        summaryDonateBtn.addEventListener('click', () => confirmDonate.click());
+
+        [firstName, lastName, email].forEach(el => {
+            if (!el) return;
+            el.addEventListener('input', () => {
+            });
+        });
+
+        loadBasket();
+
+        if (!donations || donations.length === 0) {
+            renderDrawer();
+        }
+
+
+        const params = new URLSearchParams(window.location.search);
+        const source = params.get("source");
+
+        if (source === "global-flood-relief" || source === "zero-hunger" || source === "clean-water" || source === "gaza-emergency" || source === "gaza-orphans") {
+            const donationTypeEl = document.getElementById("donationType");
+            const causeSelEl = document.getElementById("causeSel");
+
+            if (donationTypeEl) {
+                donationTypeEl.value = "Support A Cause";
+                donationTypeEl.dispatchEvent(new Event("change"));
+            }
+
+            if (causeSelEl) {
+                if (source === "global-flood-relief") {
+                    causeSelEl.value = "Global Emergency Flood Relief";
+                    document.getElementById("donationType").classList.add('d-none');
+                } else if (source === "zero-hunger") {
+                    causeSelEl.value = "Zero Hunger";
+                    document.getElementById("donationType").classList.add('d-none');
+                } else if (source === "clean-water") {
+                    causeSelEl.value = "Clean Water";
+                    document.getElementById("donationType").classList.add('d-none');
+                } else if (source === "gaza-emergency") {
+                    causeSelEl.value = "Gaza Emergency";
+                    document.getElementById("donationType").classList.add('d-none');
+                } else if (source === "gaza-orphans") {
+                    causeSelEl.value = "Gaza Orphans";
+                    document.getElementById("donationType").classList.add('d-none');
+                }
+
+                causeSelEl.dispatchEvent(new Event("change"));
+            }
+        }
+        else if (source === "zakat") {
+            const donationTypeEl = document.getElementById("donationType");
+            if (donationTypeEl) {
+                donationTypeEl.value = "Zakat Fund";
+                donationTypeEl.dispatchEvent(new Event("change"));
+            }
+        }
+        else if (source === "sadqah") {
+            const donationTypeEl = document.getElementById("donationType");
+            if (donationTypeEl) {
+                donationTypeEl.value = "Sadqah Fund";
+                donationTypeEl.dispatchEvent(new Event("change"));
+            }
+        }
+
+        renderDrawer();
+        document.addEventListener("DOMContentLoaded", () => {
+            loadBasket();
+        });
+    </script>
+</body>
+
+</html>
